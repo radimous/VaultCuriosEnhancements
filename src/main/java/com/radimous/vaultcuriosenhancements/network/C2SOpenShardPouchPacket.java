@@ -1,6 +1,5 @@
 package com.radimous.vaultcuriosenhancements.network;
 
-import com.radimous.vaultcuriosenhancements.VaultCuriosEnhancements;
 import iskallia.vault.container.inventory.ShardPouchContainer;
 import iskallia.vault.init.ModItems;
 import net.minecraft.network.FriendlyByteBuf;

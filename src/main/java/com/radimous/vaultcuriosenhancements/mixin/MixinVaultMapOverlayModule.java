@@ -14,19 +14,16 @@ import java.util.Set;
 
 @Mixin(value = VaultMapOverlayModule.class, remap = false)
 public abstract class MixinVaultMapOverlayModule {
-	@WrapOperation(
-	  method = "renderVault", at = @At(
-	  value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;hasAnyOf(Ljava/util/Set;)Z", remap = true, ordinal = 0
-	)
-	) private static boolean inventoryChecksCuriosToo(Inventory instance, Set<Item> itemsSet, Operation<Boolean> original) {
-		// Original vanilla inventory check
-		if (original.call(instance, itemsSet)) {
-			return true;
-		}
+    @WrapOperation(method = "renderVault", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;hasAnyOf(Ljava/util/Set;)Z", remap = true, ordinal = 0))
+    private static boolean inventoryChecksCuriosToo(Inventory instance, Set<Item> itemsSet, Operation<Boolean> original) {
+        // Original vanilla inventory check
+        if (original.call(instance, itemsSet)) {
+            return true;
+        }
 
-		// Curios check
-		var player = Minecraft.getInstance().player;
-		if (player == null) return false;
-		return CuriosApi.getCuriosHelper().findFirstCurio(player, stack -> itemsSet.contains(stack.getItem())).isPresent();
-	}
+        // Curios check
+        var player = Minecraft.getInstance().player;
+        if (player == null) {return false;}
+        return CuriosApi.getCuriosHelper().findFirstCurio(player, stack -> itemsSet.contains(stack.getItem())).isPresent();
+    }
 }

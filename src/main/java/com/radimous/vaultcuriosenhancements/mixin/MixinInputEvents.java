@@ -71,15 +71,11 @@ public class MixinInputEvents {
         return false;
     }
 
-	@WrapOperation(
-	  method = "onInput", at = @At(
-	  value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;hasAnyOf(Ljava/util/Set;)Z", remap = true, ordinal = 0
-	), slice = @Slice(
-	  from = @At(
-		value = "FIELD", target = "Liskallia/vault/init/ModKeybinds;openVaultMap:Lnet/minecraft/client/KeyMapping;", opcode = Opcodes.GETSTATIC
-	  )
-	)
-	) private static boolean vaultMapChecksCuriosToo(Inventory instance, Set<Item> itemsSet, Operation<Boolean> original) {
+    @WrapOperation(method = "onInput", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;hasAnyOf(Ljava/util/Set;)Z", remap = true, ordinal = 0),
+        slice = @Slice(
+            from = @At(value = "FIELD", target = "Liskallia/vault/init/ModKeybinds;openVaultMap:Lnet/minecraft/client/KeyMapping;", opcode = Opcodes.GETSTATIC)
+        ))
+    private static boolean vaultMapChecksCuriosToo(Inventory instance, Set<Item> itemsSet, Operation<Boolean> original) {
 		// Original vanilla inventory check
 		if (original.call(instance, itemsSet)) {
 			return true;
@@ -91,15 +87,11 @@ public class MixinInputEvents {
 		return CuriosApi.getCuriosHelper().findFirstCurio(player, stack -> itemsSet.contains(stack.getItem())).isPresent();
 	}
 
-	@WrapOperation(
-	  method = "onInput", at = @At(
-	  value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;hasAnyOf(Ljava/util/Set;)Z", remap = true, ordinal = 0
-	), slice = @Slice(
-	  from = @At(
-		value = "FIELD", target = "Liskallia/vault/init/ModKeybinds;holdVaultMap:Lnet/minecraft/client/KeyMapping;", opcode = Opcodes.GETSTATIC
-	  )
-	)
-	) private static boolean vaultMapHoldChecksCuriosToo(Inventory instance, Set<Item> itemsSet, Operation<Boolean> original) {
+    @WrapOperation(method = "onInput", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;hasAnyOf(Ljava/util/Set;)Z", remap = true, ordinal = 0),
+        slice = @Slice(
+            from = @At(value = "FIELD", target = "Liskallia/vault/init/ModKeybinds;holdVaultMap:Lnet/minecraft/client/KeyMapping;", opcode = Opcodes.GETSTATIC)
+        ))
+    private static boolean vaultMapHoldChecksCuriosToo(Inventory instance, Set<Item> itemsSet, Operation<Boolean> original) {
 		// Original vanilla inventory check
 		if (original.call(instance, itemsSet)) {
 			return true;

@@ -65,7 +65,7 @@ public class CoinPouchHudModule extends AbstractHudModule<ModuleRenderContext> {
         InventoryHudElementOptions opts = this.option.getValue();
         ItemStack pouchStack = this.pouchSupplier.get();
         int goldCount = CoinPouchItem.getGoldAmount(player.getInventory());
-        if (context.isEditing()) {
+        if (context.isEditing() && pouchStack.isEmpty()) {
             pouchStack = new ItemStack(ModItems.COIN_POUCH);
             goldCount = 1337;
         }
@@ -220,7 +220,7 @@ public class CoinPouchHudModule extends AbstractHudModule<ModuleRenderContext> {
         var player = Minecraft.getInstance().player;
         if (player != null) {
             int goldCount = CoinPouchItem.getGoldAmount(player.getInventory());
-            if (context.isEditing()) {
+            if (context.isEditing() && goldCount == 0) {
                 goldCount = 1337;
             }
 

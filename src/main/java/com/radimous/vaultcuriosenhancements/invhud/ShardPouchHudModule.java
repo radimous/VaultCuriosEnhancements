@@ -66,7 +66,7 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
         InventoryHudElementOptions opts = this.option.getValue();
         ItemStack pouchStack = this.pouchSupplier.get();
         int shardCount = ItemShardPouch.getShardCount(player);
-        if (context.isEditing()) {
+        if (context.isEditing() && pouchStack.isEmpty()) {
             pouchStack = new ItemStack(ModItems.SHARD_POUCH);
             shardCount = 1337;
         }
@@ -224,7 +224,7 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
         var player = Minecraft.getInstance().player;
         if (player != null) {
             int shardCount = ItemShardPouch.getShardCount(player);
-            if (context.isEditing()) {
+            if (context.isEditing() && shardCount == 0) {
                 shardCount = 1337;
             }
 

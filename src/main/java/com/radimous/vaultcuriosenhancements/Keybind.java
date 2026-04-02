@@ -22,6 +22,9 @@ public final class Keybind {
         if (OPEN_COMPASS_SCREEN.consumeClick()) {
             Minecraft.getInstance().setScreen(new VaultCompassScreen());
         }
+        if (OPEN_RADIAL_CURIOS_SCREEN.consumeClick()) {
+            Minecraft.getInstance().setScreen(new RadialCurioScreen());
+        }
     }
 
 
@@ -35,7 +38,16 @@ public final class Keybind {
             VAULT_CURIOS_ENHANCEMENTS_CAT
         );
 
+    public static final KeyMapping OPEN_RADIAL_CURIOS_SCREEN =
+        new KeyMapping(
+            "vault_curios_enhancements.open_radial_curios",
+            KeyConflictContext.IN_GAME,
+            InputConstants.UNKNOWN,
+            VAULT_CURIOS_ENHANCEMENTS_CAT
+        );
+
     public static void register() {
         ClientRegistry.registerKeyBinding(Keybind.OPEN_COMPASS_SCREEN);
+        ClientRegistry.registerKeyBinding(Keybind.OPEN_RADIAL_CURIOS_SCREEN);
     }
 }

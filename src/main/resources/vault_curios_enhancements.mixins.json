@@ -5,21 +5,12 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "vault_curios_enhancements.refmap.json",
   "mixins": [
-    "AntiqueConditionPlayerHasItemMixin",
-    "CoinPouchItemAccessor",
-    "ItemShardPouchMixin",
-    "MixinAntiqueBookContainer",
-    "MixinCoinPouchContainer",
-    "MixinCoinPouchItem",
     "MixinInventoryHudRenderer",
-    "MixinModOptions",
-    "MixinShardPouchContainer"
+    "MixinModOptions"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "client": [
-    "MixinInputEvents",
-    "MixinVaultMapOverlayModule"
   ]
 }

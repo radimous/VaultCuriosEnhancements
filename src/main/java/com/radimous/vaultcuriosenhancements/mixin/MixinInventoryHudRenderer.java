@@ -37,8 +37,8 @@ public abstract class MixinInventoryHudRenderer {
 
     @Inject(method = "initModules", at = @At("TAIL"))
     private static void registerWoldsModules(CallbackInfo ci) {
-        MODULES.add(new ShardPouchHudModule(() -> getCurioSlotByName(Minecraft.getInstance().player, "shard_pouch"), ModOptions.SHARD_POUCH));
-        MODULES.add(new CoinPouchHudModule(() -> getCurioSlotByName(Minecraft.getInstance().player, "coin_pouch"), ModOptions.COIN_POUCH));
+        MODULES.add(new ShardPouchHudModule(() -> getCurioSlotByName(Minecraft.getInstance().player, "vault_pouch"), ModOptions.SHARD_POUCH));
+        MODULES.add(new CoinPouchHudModule(() -> getCurioSlotByName(Minecraft.getInstance().player, "vault_pouch"), ModOptions.COIN_POUCH));
     }
 
     static {

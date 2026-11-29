@@ -11,6 +11,7 @@ import iskallia.vault.client.render.hud.module.settings.ModuleSetting;
 import iskallia.vault.client.render.hud.module.settings.SliderSetting;
 import iskallia.vault.client.render.hud.module.settings.ToggleButtonSetting;
 import iskallia.vault.init.ModItems;
+import iskallia.vault.item.CoinPouchItem;
 import iskallia.vault.item.ItemShardPouch;
 import iskallia.vault.options.VaultOption;
 import iskallia.vault.options.types.InventoryHudElementOptions;
@@ -39,8 +40,8 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
     ) {
         super(
             "shard_pouch",
-            "Shard Pouch",
-            "Displays the Soul Shard count from your Shard Pouch."
+            "Soul Shards",
+            "Displays the Soul Shard count from your Vault Pouch."
         );
         this.pouchSupplier = pouchSupplier;
         this.option = option;
@@ -49,7 +50,7 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
     private static boolean hasCurioSlot(Player player) {
         if (player == null) return false;
         return CuriosApi.getCuriosHelper().getCuriosHandler(player).map(handler -> {
-            var pouchCurios = handler.getCurios().get("shard_pouch");
+            var pouchCurios = handler.getCurios().get("vault_pouch");
             return pouchCurios != null && pouchCurios.getSlots() > 0;
         }).orElse(false);
     }
@@ -65,7 +66,7 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
 
         InventoryHudElementOptions opts = this.option.getValue();
         ItemStack pouchStack = this.pouchSupplier.get();
-        int shardCount = ItemShardPouch.getShardCount(player);
+        int shardCount = CoinPouchItem.getSoulShardCount(player);
         if (context.isEditing() && pouchStack.isEmpty()) {
             pouchStack = new ItemStack(ModItems.SHARD_POUCH);
             shardCount = 1337;
@@ -95,10 +96,10 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
             default -> 0;
         };
 
-        if (!pouchStack.isEmpty()) {
+        if (!pouchStack.isEmpty() && ModOptions.SHARD_ICON.getValue()) {
             InventoryHudHelper.renderScaledGuiItem(
                 poseStack,
-                pouchStack,
+                new ItemStack(ModItems.SOUL_SHARD),
                 iconX,
                 iconY,
                 false
@@ -108,38 +109,37 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
         // -------------------------------------------------
         // Text
         // -------------------------------------------------
-        if ((shardCount > 0)
-            && !opts.getDisplayMode().equals(InventoryHudElementOptions.DisplayMode.NEVER)) {
-
-            poseStack.pushPose();
-            poseStack.translate(0.0, 0.0, 999.0);
 
 
-            float textX = switch (opts.getTextPosition()) {
-                case RIGHT -> iconX + 18;
-                case LEFT -> iconX - 2 - font.width(text);
-                case BELOW, ABOVE -> iconX + (16 / 2f) - (font.width(text) / 2f);
-                case ONTOP -> iconX + 16 - font.width(text);
-            };
-
-            float textY = switch (opts.getTextPosition()) {
-                case RIGHT, LEFT -> iconY + 4;
-                case BELOW -> iconY + 18;
-                case ABOVE -> iconY - 10;
-                case ONTOP -> 16 - 9;
-            };
-
-            font.drawShadow(
-                poseStack,
-                text,
-                textX,
-                textY,
-                ModOptions.COLORED_SHARD_TEXT.getValue() ? SHARD_TEXT_COLOR : 0xFFFFFFFF
-            );
+        poseStack.pushPose();
+        poseStack.translate(0.0, 0.0, 999.0);
 
 
-            poseStack.popPose();
-        }
+        float textX = switch (opts.getTextPosition()) {
+            case RIGHT -> iconX + 18;
+            case LEFT -> iconX - 2 - font.width(text);
+            case BELOW, ABOVE -> iconX + (16 / 2f) - (font.width(text) / 2f);
+            case ONTOP -> iconX + 16 - font.width(text);
+        };
+
+        float textY = switch (opts.getTextPosition()) {
+            case RIGHT, LEFT -> iconY + 4;
+            case BELOW -> iconY + 18;
+            case ABOVE -> iconY - 10;
+            case ONTOP -> 16 - 9;
+        };
+
+        font.drawShadow(
+            poseStack,
+            text,
+            textX,
+            textY,
+            ModOptions.COLORED_SHARD_TEXT.getValue() ? SHARD_TEXT_COLOR : 0xFFFFFFFF
+        );
+
+
+        poseStack.popPose();
+
     }
 
     // ------------------------------------------------------------------------
@@ -179,6 +179,17 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
     public List<ModuleSetting> getSettings() {
         InventoryHudElementOptions opts = this.option.getValue();
         return List.of(
+            new ToggleButtonSetting(
+                    "shard_enabled",
+                    new TextComponent("Enabled"),
+                    new TextComponent("Enabled"),
+                    () -> opts.getDisplayMode() != InventoryHudElementOptions.DisplayMode.NEVER ? "On" : "Off",
+                    () -> {
+                        boolean enabled = opts.getDisplayMode() != InventoryHudElementOptions.DisplayMode.NEVER;
+                        opts.setDisplayMode(enabled ? InventoryHudElementOptions.DisplayMode.NEVER : InventoryHudElementOptions.DisplayMode.ALWAYS);
+                        this.option.setValue(opts);
+                    }
+            ),
             new SliderSetting(
                 "size",
                 new TextComponent("Size"),
@@ -207,6 +218,13 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
                 new TextComponent("Colored Text"),
                 () -> ModOptions.COLORED_SHARD_TEXT.getValue() ? "On" : "Off",
                 () -> ModOptions.COLORED_SHARD_TEXT.setValue(!ModOptions.COLORED_SHARD_TEXT.getValue())
+            ),
+            new ToggleButtonSetting(
+                    "shard_icon",
+                    new TextComponent("Icon"),
+                    new TextComponent("Icon"),
+                    () -> ModOptions.SHARD_ICON.getValue() ? "On" : "Off",
+                    () -> ModOptions.SHARD_ICON.setValue(!ModOptions.SHARD_ICON.getValue())
             )
         );
     }
@@ -223,7 +241,7 @@ public class ShardPouchHudModule extends AbstractHudModule<ModuleRenderContext> 
 
         var player = Minecraft.getInstance().player;
         if (player != null) {
-            int shardCount = ItemShardPouch.getShardCount(player);
+            int shardCount = CoinPouchItem.getSoulShardCount(player);
             if (context.isEditing() && shardCount == 0) {
                 shardCount = 1337;
             }

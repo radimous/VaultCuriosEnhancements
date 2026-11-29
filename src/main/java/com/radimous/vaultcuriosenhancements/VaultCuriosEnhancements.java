@@ -17,28 +17,8 @@ public class VaultCuriosEnhancements {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public VaultCuriosEnhancements() {
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::enqueueIMC);
-        MinecraftForge.EVENT_BUS.register(new CommonEvent());
     }
 
-    private void enqueueIMC(final InterModEnqueueEvent event) {
-        InterModComms.sendTo(CuriosApi.MODID, SlotTypeMessage.REGISTER_TYPE,
-            () -> new SlotTypeMessage.Builder("shard_pouch")
-                .icon(ResourceLocation.parse(CuriosApi.MODID + ":slot/shard_pouch"))
-                .priority(800).build());
-        InterModComms.sendTo(CuriosApi.MODID, SlotTypeMessage.REGISTER_TYPE,
-            () -> new SlotTypeMessage.Builder("coin_pouch")
-                .icon(ResourceLocation.parse(CuriosApi.MODID + ":slot/coin_pouch"))
-                .priority(800).build());
-        InterModComms.sendTo(CuriosApi.MODID, SlotTypeMessage.REGISTER_TYPE,
-            () -> new SlotTypeMessage.Builder("antique_collector_book")
-                .icon(ResourceLocation.parse(CuriosApi.MODID + ":slot/antique_collector_book"))
-                .priority(800).build());
-	    InterModComms.sendTo(CuriosApi.MODID, SlotTypeMessage.REGISTER_TYPE,
-             () -> new SlotTypeMessage.Builder("vault_map")
-                     .icon(ResourceLocation.parse(CuriosApi.MODID + ":slot/vault_map"))
-                     .priority(800).build());
-    }
 
     public static String fmtNum(int num) {
         if (num >= 1_000_000_000) {      // 1.0B

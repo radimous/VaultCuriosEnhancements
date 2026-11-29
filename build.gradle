@@ -13,10 +13,10 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'com.radimous.vh-addon-dev' version 'latest.release'
 }
 
 apply plugin: 'org.spongepowered.mixin'
-apply from: 'vault-configs.gradle'
 
 group = mod_group_id
 version = mod_version
@@ -177,26 +177,29 @@ dependencies {
         jarJar.ranged(it, "[0.4.1,)")
     }
 
-    implementation fg.deobf("curse.maven:create-328085:4550986")
+    // VH
     implementation fg.deobf("curse.maven:vault-hunters-official-mod-458203:${vault_hunters_version}")
-    implementation fg.deobf("curse.maven:quark-243121:3840125")
 
-//    implementation fg.deobf("curse.maven:inventory-hud-forge-357540:4639686")
-
+    // deps (required)
     implementation fg.deobf("curse.maven:curios-309927:4418032")
-    implementation fg.deobf("curse.maven:autoreglib-250363:3642382")
-    implementation fg.deobf("curse.maven:configured-457570:4462832")
-    implementation fg.deobf("curse.maven:geckolib-388172:4181370")
-    implementation fg.deobf("curse.maven:lazy-dfu-forge-460819:3544496")
-    implementation fg.deobf("curse.maven:modernfix-790626:4565795")
-    implementation fg.deobf("curse.maven:nbtedit-reborn-678133:4766080")
-    implementation fg.deobf("curse.maven:nbt-tool-451553:3748971")
-    implementation fg.deobf("curse.maven:alexs-mobs-426558:3853078")
-    implementation fg.deobf("curse.maven:citadel-331936:3783096") // alex mobs dep
+    runtimeOnly fg.deobf("curse.maven:sophisticated-backpacks-vault-hunters-edition-696425:4287544")
+    runtimeOnly fg.deobf("curse.maven:sophisticated-core-618298:5296312")
+    runtimeOnly fg.deobf("curse.maven:sophisticated-backpacks-422301:5654080")
+    runtimeOnly fg.deobf("curse.maven:sophisticated-storage-619320:5809745")
+    runtimeOnly fg.deobf("curse.maven:autoreglib-250363:3642382")
+    runtimeOnly fg.deobf("curse.maven:quark-243121:3840125")
+    runtimeOnly fg.deobf("curse.maven:geckolib-388172:4181370")
+    runtimeOnly fg.deobf("curse.maven:alexs-mobs-426558:3853078")
+    runtimeOnly fg.deobf("curse.maven:citadel-331936:3783096")
+    runtimeOnly fg.deobf("curse.maven:architects-palette-433862:4498424")
 
-    implementation fg.deobf("curse.maven:sophisticated-backpacks-vault-hunters-edition-696425:4287544")
-    implementation fg.deobf("curse.maven:sophisticated-core-618298:4489807")
-    implementation fg.deobf("curse.maven:sophisticated-backpacks-422301:4515363")
+    // disable experimental settings warning
+    runtimeOnly fg.deobf("curse.maven:shutup-experimental-settings-407174:3759881")
+
+    // speed (optional)
+    runtimeOnly fg.deobf("curse.maven:lazy-dfu-forge-460819:3544496") // load times
+    runtimeOnly fg.deobf("curse.maven:modernfix-790626:5399365") // load times
+    runtimeOnly fg.deobf("curse.maven:ksyxis-537533:6174567") // don't load 441
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

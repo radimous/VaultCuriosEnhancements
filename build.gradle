@@ -239,22 +239,25 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
-tasks.register("deleteSlimJar") {
-    dependsOn tasks.jar
-    doLast {
-        def slimJarFile = tasks.jar.archiveFile.get().asFile
-        if (slimJarFile.exists()) {
-            println "Deleting slim jar: ${slimJarFile}"
-            slimJarFile.delete()
-        }
-    }
-}
-
-tasks.jarJar.finalizedBy(tasks.deleteSlimJar)
-
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
-tasks.jar.archiveClassifier.set('slim')
-tasks.jarJar.archiveClassifier.set('')
+boolean hasJarJars = configurations.named("jarJar")?.getOrNull()?.dependencies?.size()?:0 > 0
+if (hasJarJars) {
+    tasks.jar.archiveClassifier.set('slim')
+    tasks.jarJar.archiveClassifier.set('')
+    tasks.register("deleteSlimJar") {
+        dependsOn tasks.jar
+        doLast {
+            def slimJarFile = tasks.jar.archiveFile.get().asFile
+            def fatJarFile = tasks.jarJar.archiveFile.get().asFile
+            if (slimJarFile.exists() && fatJarFile.exists()) {
+                println "Deleting slim jar: ${slimJarFile}"
+                slimJarFile.delete()
+            }
+        }
+    }
+
+    tasks.jarJar.finalizedBy(tasks.deleteSlimJar)
+}
